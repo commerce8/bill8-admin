@@ -3,26 +3,26 @@
 // SPDX-FileCopyrightText: Copyright Contributors to the Bill8:Admin
 // SPDX-License-Identifier: Apache-2.0
 
-// Bill8:Admin RFW host page - the remote-admin-UI rendering host.
+// Bill8:Admin SDUI host page - the remote-admin-UI rendering host.
 //
 // Zero compile-time knowledge of the services' admin pages: the shell
 // navigates to #/{service}/{page} and this page fetches the service's
-// RFW definition (GET /v1/admin/ui/{page} through the BFF proxy) and
-// renders it via the shared Sentin8RfwPage (architecture-principles
+// SDUI definition (GET /v1/admin/ui/{page} through the BFF proxy) and
+// renders it via the shared Sentin8SduiPage (architecture-principles
 // §4.15 - the platform's remote-UI pattern).
 
 import 'package:flutter/material.dart';
 import 'package:sentin8/sentin8.dart';
 
-/// The RFW rendering host for a service admin page.
-class RfwHostPage extends StatefulWidget {
-  const RfwHostPage({super.key});
+/// The SDUI rendering host for a service admin page.
+class SduiHostPage extends StatefulWidget {
+  const SduiHostPage({super.key});
 
   @override
-  State<RfwHostPage> createState() => _RfwHostPageState();
+  State<SduiHostPage> createState() => _SduiHostPageState();
 }
 
-class _RfwHostPageState extends State<RfwHostPage> {
+class _SduiHostPageState extends State<SduiHostPage> {
   String _service = 'payments';
   String _page = 'overview';
 
@@ -55,7 +55,7 @@ class _RfwHostPageState extends State<RfwHostPage> {
           ],
         ),
       ),
-      body: Sentin8RfwPage(
+      body: Sentin8SduiPage(
         key: ValueKey('$_service/$_page'),
         service: _service,
         page: _page,

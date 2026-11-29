@@ -10,7 +10,7 @@ manage platform configuration.
 ## 1. Summary
 
 Bill8:Admin is the staff-facing Flutter app for the bill8
-vertical. It renders the admin/RFW surfaces of the vertical's services
+vertical. It renders the admin/SDUI surfaces of the vertical's services
 in the platform dashboard, for platform operators.
 
 ## 2. Motivation

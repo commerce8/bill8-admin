@@ -8,13 +8,13 @@
 // The platform administration surface over Bill8 services. Each
 // service publishes its admin UI as remote-UI definitions
 // (GET /v1/admin/ui/{page}); this app is the rendering host with zero
-// compile-time knowledge of the admin pages (the RFW pattern  - 
+// compile-time knowledge of the admin pages (the SDUI pattern  - 
 // architecture-principles §4.15).
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:sentin8/sentin8.dart';
-import 'pages/rfw_host_page.dart';
+import 'pages/sdui_host_page.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,7 +23,7 @@ void main() {
   runApp(const AdminApp());
 }
 
-/// Root widget - the RFW rendering host.
+/// Root widget - the SDUI rendering host.
 class AdminApp extends StatelessWidget {
   const AdminApp({super.key});
 
@@ -33,7 +33,7 @@ class AdminApp extends StatelessWidget {
       title: 'Bill8 Admin',
       debugShowCheckedModeBanner: false,
       theme: sentin8Theme(),
-      home: const RfwHostPage(),
+      home: const SduiHostPage(),
     );
   }
 }
